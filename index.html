@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>问卷加载中，请稍候...</title>
+</head>
+<body>
+    <p>问卷加载中，请稍候...</p>
+    
+    <script>
+        (function() {
+            // 从当前网页的地址栏获取 "id" 参数的值
+            const urlParams = new URLSearchParams(window.location.search);
+            const customerId = urlParams.get('id');
+
+            // 如果没有ID，直接跳转到MS Forms问卷
+            if (!customerId) {
+                window.location.href = "YOUR_MS_FORMS_URL";
+                return;
+            }
+
+            // 你的 Google Apps Script Web App URL
+            const scriptUrl = "https://script.google.com/macros/s/AKfycby-VkJYx-Ae0rybIhzEDmhpdjUgJOx8OfwX3UZITOrDRTmB55q7eMeEmwBJOtZ9tZ_r/exec";
+
+            // 构造一个带参数的请求URL
+            const apiUrl = scriptUrl + "?id=" + encodeURIComponent(customerId);
+
+            // 向Google Apps Script发送一个GET请求，记录ID
+            fetch(apiUrl, { mode: 'no-cors' })
+                .catch(error => console.error('记录ID时出错:', error))
+                .finally(() => {
+                    // 无论请求成功与否，都跳转到MS Forms问卷
+                    window.location.href = "https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__TcrXvRUNDlYSlpFVjFNSjRFNzE5WENBWVlQUjg5Uy4u";
+                });
+        })();
+    </script>
+</body>
+</html>
